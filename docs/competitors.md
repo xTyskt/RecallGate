@@ -23,7 +23,7 @@ Method: web searches only, reading each product's own public pages. We did not s
 | RecallDocket (Shopify app) | Daily CPSC monitoring with catalogue matching for Shopify merchants | Matches a seller's own catalogue against US recalls; AI matching listed as coming soon; paid tiers | https://apps.shopify.com/recalldocket |
 | Marketplace in-house systems (Amazon, eBay, etc.) | Proprietary detection and policies | Not available to small marketplaces; Which? and Consumer Reports still found recalled items listed | https://www.which.co.uk/policy-and-insight/article/online-marketplaces-easily-infiltrated-with-dangerous-and-illegal-products-which-finds-a30x08L6VP1t , https://www.consumerreports.org/babies-kids/how-to-avoid-unsafe-used-baby-gear-when-shopping-online-a7805010094/ |
 
-We did not check EU eSurveillance, PullSignal, Relisted or Vetted, so we do not describe them.
+
 
 ## India (what we found)
 - BIS publishes product-recall alerts as a table (manufacturer, brand, standard, manufacture date, PDF link), without photos: https://www.bis.gov.in/public-alert-for-product-recall-on-account-of-non-conformity-of-product/
