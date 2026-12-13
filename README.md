@@ -3,7 +3,7 @@
 A server-side check a marketplace calls before a listing goes live. It matches listing photos against official recall photos and returns **allow**, **hold** or **block**, with the official notice attached. Built solo for Blind Spot 2026.
 
 - Live demo: <https://recallgate.pages.dev> (runs on-device in the browser; nothing is uploaded to external servers)
-- Demo video: <YOUR YOUTUBE LINK>
+- Demo video: <[YOUR YOUTUBE LINK](https://youtu.be/OSDD5mlhCXY)>
 
 ## Problem and point of view
 
@@ -141,8 +141,6 @@ Not run: the wild resale-photo benchmark, the hard-negative lookalike set, and t
 ## Who else
 Details, sources and the searches we ran are in `docs/competitors.md`. In short: recall aggregators and alert feeds (ProductGuru, RecallStream), paid image and UPC search (Recall Kitchen), a Shopify catalogue monitor (RecallDocket), a commercial pre-publication checker (DeepRecall) and general marketplace-risk AI (SafetyKit). Their pages show mostly US/EU/UK-style data, paid tiers or closed systems; we did not test any of them. We did not find a free, open pre-listing photo gate with an Indian notices layer. That is a search result, not proof.
 
-## Roadmap (not built)
-Support more countries by adding more official feeds in the same record format, starting with EU Safety Gate, UK OPSS, Health Canada and Australia's ACCC, plus more Indian notices. Photo matching in a country depends on its regulator publishing photos. A pilot with a small marketplace is the next step.
 
 ## Limitations
 - A photo cannot show batch or model scope; every hold needs human review.
@@ -157,9 +155,8 @@ Support more countries by adding more official feeds in the same record format, 
 ## Data, tools and AI use
 - Data: US CPSC Recalls API (public); BIS public alerts for product recall; CCPA/PIB press releases.
 - Model: Xenova/clip-vit-base-patch32 from the Hugging Face Hub.
-- AI tools: built with Claude (Anthropic) for planning and code. No pre-existing code.
-- Licence: MIT.
-- Research: ChatGPT and Claude
+- AI tools: Mahib (xTyskt on github) used Claude for code.
+- Research: Utsab, Anindya and Lionel used ChatGPT and Claude for research and planning.
 
 ## Sources
 - CPSC Recalls API: https://www.cpsc.gov/Recalls/CPSC-Recalls-Application-Program-Interface-API-Information
