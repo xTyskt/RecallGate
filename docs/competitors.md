@@ -33,6 +33,6 @@ Method: web searches only, reading each product's own public pages. We did not s
 
 ## What RecallGate adds, and what it does not
 Adds: free and open source; a pre-listing photo gate any small marketplace can call in about 3 lines; an on-device mode where photos are never uploaded; an Indian notices layer (text records); published evaluation including misses.
-Does not add: a better model (we use a pretrained CLIP model), a larger database (we index 1 US source), exact model/batch confirmation (every hold needs a human to manually inspect the listing), or any claim that other tools are worse overall.
+Does not add: a better model (we use a pretrained CLIP model), a larger database (we index 1 US source), exact model/batch confirmation (every hold needs a human to manually inspect the listing).
 
 
