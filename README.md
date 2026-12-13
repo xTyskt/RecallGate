@@ -164,4 +164,4 @@ Details, sources and the searches we ran are in `docs/competitors.md`. In short:
 - BIS public alerts for product recall: https://www.bis.gov.in/public-alert-for-product-recall-on-account-of-non-conformity-of-product/
 - PIB, CCPA order on Flipkart pressure cookers: https://pib.gov.in/PressReleasePage.aspx?PRID=1852508
 - Outlook Business, FSSAI digital recall portal: https://www.outlookbusiness.com/amp/story/news/paper-to-portal-indias-food-recall-system-gets-a-digital-fix
-- Competitor sources: see docs/competitors.md
+- Competitors that are working on similar things: see docs/competitors.md
