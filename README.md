@@ -72,6 +72,7 @@ Support more countries by adding more official feeds in the same record format, 
 - Model: Xenova/clip-vit-base-patch32 from the Hugging Face Hub.
 - AI tools: built with Claude (Anthropic) for planning and code. No pre-existing code.
 - Licence: MIT.
+- Research: ChatGPT and Claude
 
 ## Sources
 - CPSC Recalls API: https://www.cpsc.gov/Recalls/CPSC-Recalls-Application-Program-Interface-API-Information
