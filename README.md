@@ -6,11 +6,98 @@ A server-side check a marketplace calls before a listing goes live. It matches l
 - Demo video: <YOUR YOUTUBE LINK>
 
 ## Problem and point of view
-Recalls make the news, the story leaves the news, and the product keeps circulating and gets relisted. Consumer Reports found banned or recalled children's products for sale on all four resale platforms it evaluated (eBay, Facebook Marketplace, Mercari, Craigslist).
 
-In India we found no single national recall database for general consumer goods. Food has its own recall portal (FSSAI) and drugs have CDSCO guidelines. BIS publishes recall alerts as text tables (manufacturer, brand, standard, manufacture date) without photos, and the CCPA has issued recall directions to online platforms (for example pressure cookers). This comes from our own searches, listed in `docs/competitors.md`; it is a search result, not proof.
+### After the headlines, the product is still there.
 
-Our angle: a free, open gate that any small marketplace can add in a few lines, with an Indian notices layer. We reuse official data and do not claim a better model.
+Product recalls make the news, but the products do not necessarily disappear. They remain in people's homes, get passed between owners, and can reappear on second-hand marketplaces long after public attention has moved on. A recall announcement may reach consumers, but it does not guarantee that every affected product is identified or removed from circulation.
+
+This is not just a hypothetical problem. In a September 2026 evaluation, Consumer Reports found banned or recalled children's products listed on all four second-hand marketplaces it examined: eBay, Facebook Marketplace, Mercari and Craigslist. The investigation highlighted weaknesses in how marketplaces identify prohibited products, screen listings and respond to reports. It demonstrates that even when safety restrictions and recall information exist, unsafe products can continue circulating through resale platforms.
+
+**The problem is not simply getting recall information published. It is making that information useful long after the announcement, when the affected product appears somewhere else.**
+
+### Why India?
+
+Our research points to a similar infrastructure gap in India. We did not identify a single national, cross-sector recall database for general consumer goods that provides a common, readily integrable source for marketplaces. Existing recall and product-safety information is distributed across different authorities and sector-specific systems.
+
+- **Bureau of Indian Standards (BIS):** BIS publishes public product-recall alerts containing information such as manufacturer, product, certification licence, Indian Standard, brand, batch or lot number, and manufacturing date. However, its public-alert index is primarily a text/table-based notice system, rather than an image-based product identification interface that marketplaces can directly use to compare listing photographs.
+
+- **Food Safety and Standards Authority of India (FSSAI):** Food recalls have a dedicated regulatory framework. In March 2026, FSSAI implemented Food Recall functionality within FoSCoS, making recall information accessible to stakeholders and consumers. This is an example of sector-specific recall infrastructure, rather than a unified system for general consumer goods.
+
+- **Central Drugs Standard Control Organisation (CDSCO):** CDSCO publishes dedicated recall and rapid-alert guidelines for drugs, including biologicals and vaccines. These establish another sector-specific recall process.
+
+- **Central Consumer Protection Authority (CCPA):** India has also seen direct enforcement involving products sold through e-commerce. In one case, the CCPA directed Cloudtail India to recall 1,033 domestic pressure cookers that violated mandatory BIS standards and reimburse affected consumers. The NCDRC dismissed Cloudtail's appeal in August 2023.
+
+These systems demonstrate that India has existing product-safety and recall mechanisms. The gap we identify is the absence, in our research, of a common, marketplace-ready layer connecting recall information across these different sources to actual product listings.
+
+Our findings and competitor research are documented in `docs/competitors.md`. This is a result of our desk research, not proof that no other relevant databases, initiatives or integrations exist.
+
+### Why is this neglected?
+
+Most recall infrastructure is concerned with issuing notices, communicating risks and coordinating the recall of affected products. But a different challenge emerges after those notices are published: products can remain outside the original distribution process and enter second-hand circulation.
+
+This creates several problems:
+
+1. **Recall information is fragmented.** Marketplaces may need to consult different authorities, formats and product identifiers to establish whether a listing corresponds to a recalled product.
+
+2. **Notices are not listing-ready.** An official notice might identify a manufacturer, model, brand, batch or manufacturing date, while a second-hand listing may contain only a few photographs and a short description. Connecting the two requires additional identification work.
+
+3. **Products can outlive public awareness.** A seller may acquire an affected product without knowing its history. A future buyer may have even less information. The original recall announcement may no longer be visible when the product is listed again.
+
+4. **Smaller marketplaces face an integration barrier.** Large platforms can invest in dedicated trust-and-safety teams and internal screening systems. Smaller marketplaces may not have the resources to independently collect official notices, maintain product-reference databases and develop recall-matching infrastructure.
+
+The neglected part is therefore not recall announcements themselves. It is the last-mile connection between those announcements and products appearing in new listings, particularly when the original recall is no longer receiving public attention.
+
+### Why is this important?
+
+A recall is intended to reduce exposure to products identified as unsafe or non-compliant. That objective can be undermined when affected products continue circulating without buyers or sellers recognising them.
+
+Second-hand commerce makes this particularly difficult because product ownership and information become separated. A product can change hands several times, lose its original documentation and be listed by someone who has no knowledge of its recall history.
+
+A marketplace screening mechanism cannot guarantee that every affected product will be found, but it can create another opportunity to identify potentially recalled items before they reach another buyer.
+
+The importance is not limited to large marketplaces. Smaller resale platforms, community marketplaces and other services that accept user-uploaded product listings could benefit from shared recall-screening infrastructure rather than having to build their own systems independently.
+
+### Our point of view: RecallGate
+
+We believe recall information should not stop at publication. It should also be usable by the systems through which products are bought and sold.
+
+RecallGate is our approach to this gap: a free, open-source recall-screening layer designed to be integrated into marketplace listing workflows with minimal code.
+
+It has two central components:
+
+**1. An Indian notices layer**
+
+We reuse publicly available information from official authorities, starting with relevant BIS product-recall notices and expanding to other suitable official sources.
+
+We structure these notices into consistent product records, preserving the original source, issuing authority, manufacturer, brand, product identifiers, affected batches or manufacturing dates where available, and recall details.
+
+The goal is to make existing official information easier for software to consume, rather than creating another unofficial recall authority.
+
+**2. Visual product matching**
+
+Marketplace listings frequently contain photographs without complete product identifiers. RecallGate uses image embeddings and reference-image matching to identify potentially relevant recalled products from uploaded photographs.
+
+Visual similarity can help connect an ordinary listing photograph to a structured recall record, while available product metadata provides additional context.
+
+A potential match is a screening result, not proof that an individual item is recalled. Uncertain matches should be sent for human verification, with the relevant official notice available as supporting evidence.
+
+**3. A lightweight screening gate**
+
+Marketplaces should not need to build an entire recall database or computer-vision system independently.
+
+RecallGate is designed to provide a reusable integration that can check products when they are listed or relisted, return potentially relevant recall matches and provide evidence for marketplace review. The same approach could support periodic checks of existing listings, including products uploaded before a recall was announced.
+
+### What we are and are not claiming
+
+We are not claiming that India has no recall systems, that every recalled product is being resold, or that our current matching model can identify every affected item.
+
+We are not replacing BIS, FSSAI, CDSCO, the CCPA or marketplace moderation teams. We are also not claiming to have developed a better image-recognition model.
+
+Our contribution is connecting existing official recall information to a practical, reusable marketplace screening workflow, with an initial focus on Indian product-safety notices.
+
+The scale of recalled-product relisting in Indian marketplaces still requires dedicated local evidence and independent evaluation.
+
+**The headlines move on. The products do not necessarily disappear. RecallGate focuses on the neglected stage that comes afterward: identifying potentially recalled products when they enter circulation again.**
 
 ## How it works
 ```
