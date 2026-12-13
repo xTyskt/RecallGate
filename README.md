@@ -3,7 +3,7 @@
 A server-side check a marketplace calls before a listing goes live. It matches listing photos against official recall photos and returns **allow**, **hold** or **block**, with the official notice attached. Built solo for Blind Spot 2026.
 
 - Live demo: <https://recallgate.pages.dev> (runs on-device in the browser; nothing is uploaded to external servers)
-- Demo video: <[YOUR YOUTUBE LINK](https://youtu.be/OSDD5mlhCXY)>
+- Demo video: <https://youtu.be/OSDD5mlhCXY>
 
 ## Problem and point of view
 
