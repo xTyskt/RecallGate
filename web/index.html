@@ -116,7 +116,7 @@ if (v.action !== 'allow') return res.status(202).json({ status: 'held', matches:
 <li>No match does not mean safe.</li>
 <li>Photo matching uses US CPSC recalls that include photos. Indian notices (BIS, CCPA) are text records without photos, so they are searchable here but not part of the photo match. The Indian list is a hand-picked sample of non-food entries from the BIS page, not a complete database.</li>
 <li>Test sets are small; see eval/results.txt in the repo for numbers, including misses.</li></ul></div></section>
-<footer>RecallGate, built solo for Blind Spot 2026. Data: US CPSC recall API. Model: Xenova/clip-vit-base-patch32 via Transformers.js.</footer>
+<footer>Data: US CPSC recall API. Model which was embedded: Xenova/clip-vit-base-patch32 via Transformers.js.</footer>
 </div>
 <script type="module" src="app.js"></script>
 </body></html>
