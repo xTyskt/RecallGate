@@ -65,30 +65,7 @@ Support more countries by adding more official feeds in the same record format, 
 - The hosted site downloads the model from the Hugging Face Hub on first use (about 89 MB). API mode is shown in the demo video; the hosted site runs on-device.
 - More in `docs/limitations.md`.
 
-## Repo structure
-```
-data/      recalls.json negatives.json india_notices.json
-scripts/   pull-cpsc.mjs build-index.mjs copy-index.mjs
-lib/       embed.mjs index.mjs
-index/     meta.json vectors.f32 recalls.json   (generated)
-server/    server.mjs
-sdk/       recallgate.js
-eval/      run.mjs results.txt
-web/       index.html app.js index/ samples/
-docs/      limitations.md competitors.md
-```
 
-## Run it
-```
-npm i
-node scripts/pull-cpsc.mjs      # CPSC recalls + photos (data/images is git-ignored)
-node scripts/build-index.mjs    # embeddings into index/
-node scripts/copy-index.mjs     # copy index + Indian notices + samples into web/
-node server/server.mjs          # API on :8787
-npx serve web                   # site on :3000
-node eval/run.mjs > eval/results.txt
-```
-Hosting: `web/` is static, deployed on Cloudflare Pages (no build step).
 
 ## Data, tools and AI use
 - Data: US CPSC Recalls API (public); BIS public alerts for product recall; CCPA/PIB press releases.
